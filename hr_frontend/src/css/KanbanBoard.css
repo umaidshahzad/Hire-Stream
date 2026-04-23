@@ -1,0 +1,274 @@
+.kanban-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.kanban-header {
+    margin-bottom: 2rem;
+}
+
+.kanban-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.kanban-header p {
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #dc2626;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+}
+
+.kanban-column {
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.column-header h2 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--dark-color);
+}
+
+.badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.column-cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-name {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.25rem;
+}
+
+.card-job {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card-email {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+}
+
+.empty-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-color);
+    height: 200px;
+    text-align: center;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--secondary-color);
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--dark-color);
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.modal-subtitle {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.modal-section {
+    margin-bottom: 1.5rem;
+}
+
+.modal-section label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.modal-section p {
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+}
+
+.status-badge.applied {
+    background-color: #3b82f6;
+}
+
+.status-badge.reviewed {
+    background-color: #8b5cf6;
+}
+
+.status-badge.shortlisted {
+    background-color: #ec4899;
+}
+
+.status-badge.interviewed {
+    background-color: #f59e0b;
+}
+
+.status-badge.rejected {
+    background-color: #ef4444;
+}
+
+.status-badge.hired {
+    background-color: #10b981;
+}
+
+.status-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.status-btn {
+    padding: 0.5rem;
+    border: 2px solid var(--border-color);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.status-btn.applied { border-color: #3b82f6; }
+.status-btn.reviewed { border-color: #8b5cf6; }
+.status-btn.shortlisted { border-color: #ec4899; }
+.status-btn.interviewed { border-color: #f59e0b; }
+.status-btn.rejected { border-color: #ef4444; }
+.status-btn.hired { border-color: #10b981; }
+
+.status-btn:hover {
+    transform: translateY(-2px);
+}
+
+.status-btn.active {
+    color: white;
+}
+
+.status-btn.active.applied { background-color: #3b82f6; }
+.status-btn.active.reviewed { background-color: #8b5cf6; }
+.status-btn.active.shortlisted { background-color: #ec4899; }
+.status-btn.active.interviewed { background-color: #f59e0b; }
+.status-btn.active.rejected { background-color: #ef4444; }
+.status-btn.active.hired { background-color: #10b981; }
+
+.loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+@media (max-width: 768px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+}

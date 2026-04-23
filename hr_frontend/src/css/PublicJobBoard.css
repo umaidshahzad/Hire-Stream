@@ -1,0 +1,453 @@
+/* --- Root Variables for easy theme management --- */
+:root {
+    --primary-navy: #1e3a8a;
+    --accent-blue: #3b82f6;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --bg-light: #f8fafc;
+    --bg-body: #f1f5f9;
+    --border-color: #e2e8f0;
+    --white: #ffffff;
+    --success-green: #10b981;
+    --error-red: #ef4444;
+}
+
+/* --- Base Layout --- */
+.public-job-board-wrapper {
+    background-color: var(--bg-body);
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-navy) 0%, #1e40af 100%);
+    color: var(--white);
+    padding: 4rem 1rem 6rem; /* Extra bottom padding for overlap effect */
+    text-align: center;
+}
+
+.hero-container h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-container p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* --- Main Grid Layout --- */
+.board-main-container {
+    max-width: 1300px;
+    margin: -3rem auto 3rem; /* Overlaps into the hero section */
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar | Rest of Content */
+    gap: 1.5rem;
+}
+
+/* --- Sidebar Filters --- */
+.filters-sidebar {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+}
+
+.filters-sidebar h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+.filter-group {
+    margin-bottom: 1.25rem;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.filter-group input, 
+.filter-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+/* --- Content Grid (Jobs + Details) --- */
+.content-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* Job List | Job Details */
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* --- Jobs List Column --- */
+.jobs-list-column h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.jobs-header-section {
+    margin-bottom: 1.5rem;
+}
+
+.jobs-intro-text {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-blue);
+}
+
+.intro-emoji {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.intro-message {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0;
+    font-weight: 500;
+}
+
+.scrollable-jobs {
+    max-height: 80vh;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.job-item-card {
+    background: var(--white);
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s ease-in-out;
+}
+
+.job-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.job-item-card.is-active {
+    border-color: var(--accent-blue);
+    background: #f0f7ff;
+}
+
+.job-item-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+}
+
+.job-item-tags {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.tag-level {
+    font-size: 0.75rem;
+    background: var(--bg-light);
+    color: var(--primary-navy);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* --- Detail Panel Column --- */
+.detail-panel-column {
+    position: sticky;
+    top: 90px;
+}
+
+.details-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.details-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.details-header h2 {
+    font-size: 1.75rem;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.dept-label {
+    color: var(--accent-blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* --- FIX: The Touching Text Bug --- */
+.quick-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    background: var(--bg-light);
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Space between Label and Value */
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+/* --- Form Styling --- */
+.apply-form {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.field input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover { background: #1e40af; }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+:root {
+    --primary-navy: #1e3a8a;
+    --accent-blue: #3b82f6;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --bg-light: #f8fafc;
+    --bg-body: #f1f5f9;
+    --border-color: #e2e8f0;
+}
+
+.public-job-board-wrapper {
+    background-color: var(--bg-body);
+    min-height: 100vh;
+}
+
+/* --- Hero Section Fix --- */
+.hero-section {
+    background: #1e3a8a;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* --- Container Fix (No negative margin) --- */
+.board-main-container {
+    max-width: 1200px;
+    margin: 100px; /* Changed from negative to positive margin */
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+}
+
+/* --- Sidebar Fix --- */
+.filters-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+/* --- Layout Grid Fix --- */
+.content-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.section-title {
+    color: var(--text-main);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* --- Job Card Styling --- */
+.job-item-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.job-item-card:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.job-item-card.is-active {
+    background: #f0f7ff;
+    border: 2px solid var(--accent-blue);
+}
+
+/* --- Detail Panel Fix --- */
+.details-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+}
+
+.select-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    min-height: 400px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px;
+}
+
+.prompt-icon { font-size: 3rem; margin-bottom: 10px; }
+
+/* --- Scrollbar Cleanup --- */
+.scrollable-jobs {
+    max-height: 800px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar for a cleaner look */
+.scrollable-jobs::-webkit-scrollbar { width: 6px; }
+.scrollable-jobs::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+    .board-main-container { grid-template-columns: 1fr; }
+    .content-layout-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1100px) {
+    .board-main-container { grid-template-columns: 1fr; margin-top: 2rem; }
+    .filters-sidebar { position: relative; top: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .filter-group { flex: 1; min-width: 200px; }
+    .content-layout-grid { grid-template-columns: 1fr; }
+    .detail-panel-column { position: relative; top: 0; }
+}
+
+@media (max-width: 600px) {
+    .input-row { grid-template-columns: 1fr; }
+    .hero-container h1 { font-size: 1.8rem; }
+}
+
+.success-banner {
+    background: #dcfce7;
+    color: #16a34a;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.error-box {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
